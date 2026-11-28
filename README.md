@@ -14,3 +14,5 @@ This frontend intentionally contains no Challonge credential. A secure sync need
 ## Challonge description snippet
 
 `Công cụ xác định cơ thủ nhì bảng xuất sắc nhất (Wildcard): [mở ABB Billiards Wildcard Ranking 2026](YOUR_GITHUB_PAGES_URL)`
+
+Deployment workflow: GitHub Pages via Actions.
