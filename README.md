@@ -27,4 +27,5 @@ Add a repository secret named `CHALLONGE_API_KEY` at Settings → Secrets and va
 The key is never sent to the browser or committed to the repository. If the secret is absent, the site remains available in manual-entry mode.
 
 
-Sync check: Challonge secret configured.
+
+Sync check: Challonge key rotation.
