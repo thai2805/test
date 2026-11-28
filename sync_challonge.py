@@ -1,18 +1,30 @@
-import json, os, urllib.parse, urllib.request
+import json, os, urllib.error, urllib.parse, urllib.request
 
 BASE = "https://api.challonge.com/v2.1"
 API_KEY = os.environ.get("CHALLONGE_API_KEY", "")
 TOURNAMENTS = {"S": "billiard_abb_super_2026", "A": "billiard_abb_pro_2026"}
 
 def get(path):
-    req = urllib.request.Request(BASE + path, headers={
+    common = {
         "Accept": "application/json",
         "Content-Type": "application/vnd.api+json",
-        "Authorization-Type": "v1",
-        "Authorization": API_KEY,
-    })
-    with urllib.request.urlopen(req, timeout=30) as response:
-        return json.load(response)
+        "User-Agent": "ABB-Billiards-Wildcard-Ranking/2026",
+    }
+    attempts = [
+        {**common, "Authorization-Type": "v1", "Authorization": API_KEY},
+        {**common, "Authorization": f"Bearer {API_KEY}"},
+    ]
+    last = None
+    for headers in attempts:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(BASE + path, headers=headers), timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            last = error
+            if error.code not in (401, 403):
+                raise
+    detail = last.read().decode("utf-8", "replace") if last else "unknown error"
+    raise RuntimeError(f"Challonge API rejected the credential ({last.code}): {detail[:500]}")
 
 def records(payload):
     return payload.get("data", []) if isinstance(payload, dict) else []
