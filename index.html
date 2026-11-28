@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ABB Billiards Wildcard Ranking 2026 — công cụ xác định cơ thủ nhì bảng xuất sắc nhất." />
+  <title>ABB Billiards · Wildcard Ranking 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top"><span class="brand-mark">8</span><span>ABB Billiards</span></a>
+      <div class="topbar-meta"><span class="live-dot"></span> Wildcard Ranking · 2026</div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow">OFFICIAL TOURNAMENT TOOL</div>
+        <h1>Nhì bảng nào<br /><em>đi tiếp?</em></h1>
+        <p class="hero-copy">Nhập kết quả vòng bảng để xác định những cơ thủ nhì bảng có thành tích tốt nhất — minh bạch, nhanh chóng, đúng điều lệ ABB.</p>
+        <div class="hero-pills"><span>✓ Tất cả 3 trận</span><span>✓ 3 tiêu chí xếp hạng</span><span>✓ Bốc thăm khi bằng nhau</span></div>
+      </section>
+
+      <section class="toolbar" aria-label="Tournament controls">
+        <div class="league-tabs" role="tablist">
+          <button class="league-tab active" data-league="S" role="tab">SUPER <small>24 cơ thủ · 2 suất</small></button>
+          <button class="league-tab" data-league="A" role="tab">PRO <small>20 cơ thủ · 3 suất</small></button>
+        </div>
+        <div class="actions"><button class="button ghost" id="importBtn">Nhập dữ liệu</button><button class="button primary" id="exportBtn">Xuất bảng xếp hạng <span>↗</span></button><input id="fileInput" type="file" accept="application/json" hidden /></div>
+      </section>
+
+      <section class="status-strip"><div><span class="status-label">TRẠNG THÁI</span><strong id="statusText">Chưa có kết quả</strong></div><div class="progress"><span id="progressBar"></span></div><div class="status-count"><b id="completedCount">0</b><span>/ <span id="totalMatches">36</span> trận</span></div><button class="icon-button" id="resetBtn" title="Xóa dữ liệu">↺</button></section>
+
+      <section class="dashboard">
+        <div class="section-heading"><div><div class="eyebrow">QUALIFICATION BOARD</div><h2>Bảng xếp hạng Wildcard</h2></div><div class="cutoff-badge"><span class="cutoff-line"></span><span>TOP <b id="quota">2</b> VÀO TỨ KẾT</span></div></div>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>CƠ THỦ NHÌ BẢNG</th><th>BẢNG</th><th>ĐIỂM</th><th>VÁN THẮNG</th><th>HIỆU SỐ</th><th>TRẠNG THÁI</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
+        <div class="legend"><span><i class="legend-dot green"></i> Suất tứ kết</span><span><i class="legend-dot yellow"></i> Đang ở ranh giới</span><span><i class="legend-dot gray"></i> Cần nhập đủ dữ liệu</span></div>
+      </section>
+
+      <section class="entry-section">
+        <div class="section-heading"><div><div class="eyebrow">MATCH CENTER</div><h2>Nhập tỷ số vòng bảng</h2></div><button class="button small ghost" id="demoBtn">Dùng dữ liệu mẫu</button></div>
+        <p class="section-note">Mỗi cơ thủ thi đấu 3 trận. Chỉ nhập tỷ số cuối cùng của từng trận, ví dụ <code>5–3</code>. Cơ thủ thắng nhận 1 điểm.</p>
+        <div class="groups" id="groups"></div>
+      </section>
+
+      <section class="rules"><div class="eyebrow">RANKING RULES</div><div class="rule-grid"><div><b>01</b><strong>Điểm trận</strong><p>Số trận thắng trong vòng bảng.</p></div><div><b>02</b><strong>Hiệu số ván</strong><p>Tổng ván thắng trừ tổng ván thua.</p></div><div><b>03</b><strong>Tổng ván thắng</strong><p>Tổng số ván thắng qua 3 trận.</p></div><div><b>04</b><strong>Bốc thăm</strong><p>Phân định thủ công nếu vẫn bằng nhau.</p></div></div></section>
+      <section class="notice"><div class="notice-icon">i</div><div><strong>Chưa kết nối Challonge</strong><p>Bản GitHub Pages tĩnh này không lưu API key. Bạn có thể nhập điểm trực tiếp hoặc xuất/nhập JSON. Tích hợp Challonge an toàn cần thêm backend/serverless với secret được lưu phía máy chủ.</p></div></section>
+    </main>
+    <footer><span>ABB BILLIARDS CHAMPIONSHIP 2026</span><span>Built for fair play · v1.0</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
