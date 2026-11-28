@@ -1,8 +1,10 @@
-name: Deploy ABB Billiards to GitHub Pages
+name: Sync Challonge and deploy ABB Billiards
 
 on:
   push:
     branches: [master]
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,10 +25,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Sync Challonge results
+        env:
+          CHALLONGE_API_KEY: ${{ secrets.CHALLONGE_API_KEY }}
+        run: |
+          if [ -n "$CHALLONGE_API_KEY" ]; then
+            python3 sync_challonge.py
+          else
+            echo "CHALLONGE_API_KEY is not configured; deploying manual-entry mode."
+          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
