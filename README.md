@@ -16,3 +16,12 @@ This frontend intentionally contains no Challonge credential. A secure sync need
 `Công cụ xác định cơ thủ nhì bảng xuất sắc nhất (Wildcard): [mở ABB Billiards Wildcard Ranking 2026](YOUR_GITHUB_PAGES_URL)`
 
 Deployment workflow: GitHub Pages via Actions.
+
+## Secure Challonge sync
+
+Add a repository secret named `CHALLONGE_API_KEY` at Settings → Secrets and variables → Actions. The workflow reads both tournaments every 15 minutes:
+
+- `billiard_abb_super_2026`
+- `billiard_abb_pro_2026`
+
+The key is never sent to the browser or committed to the repository. If the secret is absent, the site remains available in manual-entry mode.
