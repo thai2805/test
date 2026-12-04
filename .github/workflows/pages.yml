@@ -1,10 +1,8 @@
-name: Sync Challonge and deploy ABB Billiards
+name: Deploy ABB Billiards
 
 on:
   push:
     branches: [master]
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,6 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Sync Challonge results
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         env:
           CHALLONGE_API_KEY: ${{ secrets.CHALLONGE_API_KEY }}
         run: |
